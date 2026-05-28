@@ -1,0 +1,18 @@
+{
+  "name": "smart-campus-system",
+  "version": "1.1.0",
+  "description": "智慧校园综合系统 - 设备巡检 + 临时接送授权",
+  "private": true,
+  "workspaces": [
+    "backend/*",
+    "frontend/*"
+  ],
+  "scripts": {
+    "dev:all": "concurrently \"npm:dev --workspace=backend/api-gateway\" \"npm:dev --workspace=backend/asset-service\" \"npm:dev --workspace=backend/inspection-service\" \"npm:dev --workspace=backend/dispatch-gateway\" \"npm:dev --workspace=backend/temp-auth-service\"",
+    "dev:h5": "npm run dev --workspace=frontend/h5-app",
+    "dev:temp-auth": "npm run dev --workspace=backend/temp-auth-service"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
